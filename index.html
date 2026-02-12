@@ -359,13 +359,19 @@
           gap: 10px;
         }
         /* make the whole propose block stack vertically on mobile */
-        .propose{
+        .propose {
           flex-direction: column;
           align-items: stretch;
-          gap:12px;
+          gap: 12px;
         }
-        .propose > div:last-child{display:flex;justify-content:flex-end}
-        .propose button{width:100%;max-width:340px}
+        .propose > div:last-child {
+          display: flex;
+          justify-content: flex-end;
+        }
+        .propose button {
+          width: 100%;
+          max-width: 340px;
+        }
         .heart {
           width: 52px;
           height: 52px;
@@ -407,13 +413,35 @@
 
         <section class="gallery" id="gallery">
           <div class="photo" data-src="images/photo1.svg">
-            <img src="images/photo1.svg" alt="Photo 1" />
+            <img src="images/p1.jpeg" alt="Photo 1" />
           </div>
           <div class="photo" data-src="images/photo2.svg">
-            <img src="images/photo2.svg" alt="Photo 2" />
+            <img src="images/p2.jpeg" alt="Photo 2" />
           </div>
           <div class="photo" data-src="images/photo3.svg">
-            <img src="images/photo3.svg" alt="Photo 3" />
+            <img src="images/p3.jpeg" alt="Photo 3" />
+          </div>
+
+          <div style="display: none">
+            <div class="photo" data-src="images/photo1.svg">
+              <img src="images/p4.jpeg" alt="Photo 1" />
+            </div>
+            <div class="photo" data-src="images/photo2.svg">
+              <img src="images/p5.jpeg" alt="Photo 2" />
+            </div>
+            <div class="photo" data-src="images/photo3.svg">
+              <img src="images/p6.jpeg" alt="Photo 3" />
+            </div>
+
+            <div class="photo" data-src="images/photo1.svg">
+              <img src="images/p7.jpeg" alt="Photo 1" />
+            </div>
+            <div class="photo" data-src="images/photo2.svg">
+              <img src="images/p8.jpeg" alt="Photo 2" />
+            </div>
+            <div class="photo" data-src="images/photo3.svg">
+              <img src="images/p9.jpeg" alt="Photo 3" />
+            </div>
           </div>
         </section>
 
@@ -567,9 +595,33 @@
       document
         .getElementById("openGallery")
         .addEventListener("click", openGallery);
+      // autoscroll control variables
+      let autoScrollRAF = null;
+      const autoScrollSpeed = 0.4; // pixels per frame (adjust for smoothness)
+
+      function startAutoScroll(){
+        stopAutoScroll();
+        const inner = modal.querySelector('.inner');
+        if(!inner) return;
+        function step(){
+          if(!modal.classList.contains('open')) return stopAutoScroll();
+          inner.scrollTop += autoScrollSpeed;
+          if(inner.scrollTop + inner.clientHeight >= inner.scrollHeight - 1){
+            inner.scrollTop = 0; // loop
+          }
+          autoScrollRAF = requestAnimationFrame(step);
+        }
+        autoScrollRAF = requestAnimationFrame(step);
+      }
+
+      function stopAutoScroll(){
+        if(autoScrollRAF){ cancelAnimationFrame(autoScrollRAF); autoScrollRAF = null; }
+      }
+
+      // close modal should also stop autoscroll
       document
         .getElementById("closeModal")
-        .addEventListener("click", () => modal.classList.remove("open"));
+        .addEventListener("click", () => { stopAutoScroll(); modal.classList.remove("open"); });
       document
         .querySelectorAll(".photo")
         .forEach((p) =>
@@ -585,10 +637,19 @@
           modalContent.appendChild(el);
         });
         modal.classList.add("open");
+        const inner = modal.querySelector('.inner');
+        if(inner && !inner.dataset.scrollAttached){
+          inner.addEventListener('mouseenter', stopAutoScroll);
+          inner.addEventListener('mouseleave', startAutoScroll);
+          inner.dataset.scrollAttached = '1';
+        }
+        startAutoScroll();
       }
 
       function openImage(src) {
-        modalContent.innerHTML = `<img src="${src}" style="width:100%;border-radius:12px">`;
+        // stop autoscroll when showing single image
+        stopAutoScroll();
+        modalContent.innerHTML = `<img src="${src}" style="width:100%;max-width:880px;border-radius:12px">`;
         modal.classList.add("open");
       }
 
