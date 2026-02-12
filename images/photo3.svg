@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="g3" x1="0" x2="1">
+      <stop offset="0" stop-color="#ffecd2"/>
+      <stop offset="1" stop-color="#fcb69f"/>
+    </linearGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#g3)"/>
+  <g fill="#fff" font-family="Poppins, sans-serif" font-weight="700" font-size="64">
+    <text x="50%" y="50%" text-anchor="middle">Love Story</text>
+  </g>
+  <g transform="translate(640,460) scale(.9)" fill="#fff3">
+    <circle cx="0" cy="0" r="50"/>
+  </g>
+</svg>

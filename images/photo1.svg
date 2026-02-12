@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="g1" x1="0" x2="1">
+      <stop offset="0" stop-color="#ff9a9e"/>
+      <stop offset="1" stop-color="#fad0c4"/>
+    </linearGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#g1)"/>
+  <g fill="#fff" font-family="Poppins, sans-serif" font-weight="700" font-size="96">
+    <text x="50%" y="48%" text-anchor="middle">S &amp; R</text>
+  </g>
+  <circle cx="680" cy="80" r="40" fill="#fff3"/>
+</svg>

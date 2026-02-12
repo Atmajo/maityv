@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Will You Marry Me? ❤️</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --accent: #ff6b9a;
+        --accent-2: #ffb198;
+        --bg1: #071226;
+        --bg2: #000814;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: "Poppins", sans-serif;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        background:
+          radial-gradient(
+            circle at 10% 10%,
+            rgba(255, 107, 154, 0.08),
+            transparent 10%
+          ),
+          linear-gradient(180deg, var(--bg1), var(--bg2));
+        color: #fff;
+        overflow: auto;
+        -webkit-font-smoothing: antialiased;
+      }
+      .stage {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 48px;
+      }
+      .card {
+        position: relative;
+        width: 100%;
+        max-width: 1100px;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.03),
+          rgba(255, 255, 255, 0.02)
+        );
+        border-radius: 18px;
+        padding: 28px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(6px);
+        overflow: hidden;
+      }
+      header {
+        display: flex;
+        gap: 20px;
+        align-items: center;
+      }
+      .title {
+        flex: 1;
+      }
+      h1 {
+        font-size: clamp(1.6rem, 3vw, 2.6rem);
+        line-height: 1;
+        color: transparent;
+        background: linear-gradient(90deg, var(--accent), #ff3b7d);
+        -webkit-background-clip: text;
+      }
+      p.lead {
+        opacity: 0.9;
+        margin-top: 6px;
+      }
+      .controls {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      button.btn {
+        background: var(--accent);
+        border: none;
+        padding: 10px 16px;
+        border-radius: 12px;
+        color: #fff;
+        font-weight: 600;
+        cursor: pointer;
+        box-shadow: 0 6px 18px rgba(255, 107, 154, 0.14);
+      }
+      button.btn.ghost {
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      /* gallery */
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-top: 20px;
+      }
+      .photo {
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.02),
+          rgba(0, 0, 0, 0.12)
+        );
+        border-radius: 12px;
+        overflow: hidden;
+        cursor: pointer;
+        position: relative;
+      }
+      .photo img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.2, 1);
+      }
+      .photo:hover img {
+        transform: scale(1.03);
+      }
+
+      /* proposal CTA */
+      .propose {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 20px;
+        gap: 12px;
+      }
+      .proposal-area {
+        flex: 1;
+        padding: 18px;
+        border-radius: 12px;
+        background: linear-gradient(
+          90deg,
+          rgba(255, 107, 154, 0.06),
+          rgba(255, 177, 152, 0.03)
+        );
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      .heart {
+        width: 64px;
+        height: 64px;
+        border-radius: 12;
+        background: linear-gradient(135deg, var(--accent), #ff3b7d);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 28px;
+      }
+      .counter {
+        font-weight: 600;
+      }
+
+      /* modal */
+      .modal {
+        position: fixed;
+        inset: 0;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(
+          0deg,
+          rgba(0, 0, 0, 0.6),
+          rgba(0, 0, 0, 0.6)
+        );
+        z-index: 50;
+      }
+      .modal.open {
+        display: flex;
+      }
+      .modal .inner {
+        width: min(880px, 96%);
+        background: #0b1220;
+        border-radius: 14px;
+        padding: 18px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+        max-height: 80vh;
+        overflow: auto;
+        -ms-overflow-style: none; /* hide scrollbar in IE/Edge */
+        scrollbar-width: none; /* hide scrollbar in Firefox */
+      }
+      /* Hide webkit scrollbars (Chrome, Safari, Opera) while keeping scrolling */
+      .modal .inner::-webkit-scrollbar {
+        width: 0;
+        height: 0;
+      }
+      #modalContent {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .modal img {
+        max-width: 100%;
+        height: auto;
+        max-height: 72vh;
+        object-fit: contain;
+        display: block;
+        margin: 12px 0;
+        border-radius: 10px;
+      }
+
+      /* proposal screen */
+      .proposal-screen {
+        display: none;
+        position: fixed;
+        inset: 0;
+        align-items: center;
+        justify-content: center;
+        background: radial-gradient(
+          circle at center,
+          rgba(255, 107, 154, 0.06),
+          rgba(0, 0, 0, 0.85)
+        );
+        z-index: 60;
+      }
+      .proposal-screen.show {
+        display: flex;
+      }
+      /* future modal tweaks */
+      #futureContent #futureLine {
+        margin-top: 8px;
+      }
+      #futureContent #futureText {
+        margin-top: 6px;
+      }
+      /* pulse animation for future preview */
+      @keyframes slidePulse {
+        from {
+          left: -30%;
+        }
+        to {
+          left: 130%;
+        }
+      }
+      #futurePulse.pulse {
+        animation: slidePulse 2.4s linear infinite;
+      }
+      .proposal-box {
+        background: #041024;
+        padding: 28px;
+        border-radius: 18px;
+        text-align: center;
+        color: #fff;
+        min-width: 320px;
+      }
+      .proposal-box h2 {
+        font-size: clamp(1.3rem, 2.6vw, 2.4rem);
+        margin-bottom: 12px;
+      }
+      .proposal-actions {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        margin-top: 18px;
+      }
+      .no-btn {
+        background: #fff;
+        color: #000;
+        padding: 10px 18px;
+        border-radius: 14px;
+        border: none;
+        cursor: pointer;
+        position: relative;
+      }
+      .yes-btn {
+        background: var(--accent);
+        color: #fff;
+        padding: 10px 18px;
+        border-radius: 14px;
+        border: none;
+        cursor: pointer;
+      }
+
+      /* confetti canvas */
+      canvas#confetti {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 80;
+      }
+
+      @media (max-width: 800px) {
+        .gallery {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .title {
+          display: block;
+        }
+      }
+      /* Mobile-first improvements */
+      @media (max-width: 900px) {
+        .card {
+          padding: 18px;
+        }
+        header {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 12px;
+        }
+        .controls {
+          width: 100%;
+          justify-content: flex-start;
+          gap: 8px;
+          flex-wrap: wrap;
+        }
+        .controls button {
+          flex: 1;
+          min-width: 120px;
+        }
+        .gallery {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .photo img {
+          height: 200px;
+        }
+        .proposal-area {
+          flex-direction: row;
+        }
+      }
+      @media (max-width: 480px) {
+        .gallery {
+          grid-template-columns: repeat(1, 1fr);
+        }
+        .photo img {
+          height: 220px;
+        }
+        /* stack header controls on small screens */
+        header {
+          padding-bottom: 6px;
+        }
+        .controls {
+          flex-direction: column;
+          align-items: stretch;
+          width: 100%;
+        }
+        .controls button {
+          width: 100%;
+          margin: 6px 0;
+        }
+        .card {
+          padding: 16px;
+          border-radius: 14px;
+        }
+        .proposal-area {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 10px;
+        }
+        /* make the whole propose block stack vertically on mobile */
+        .propose{
+          flex-direction: column;
+          align-items: stretch;
+          gap:12px;
+        }
+        .propose > div:last-child{display:flex;justify-content:flex-end}
+        .propose button{width:100%;max-width:340px}
+        .heart {
+          width: 52px;
+          height: 52px;
+          font-size: 22px;
+        }
+        .proposal-box {
+          min-width: 90%;
+          padding: 20px;
+        }
+        #futureContent {
+          padding: 8px;
+        }
+        #futureContent #futureLine {
+          height: 8px;
+        }
+        #futureContent #futureText {
+          font-size: 0.95rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stage">
+      <div class="card">
+        <header>
+          <div class="title">
+            <h1>Snehasish ❤️ Rikita</h1>
+            <p class="lead" id="typing"></p>
+            <div style="margin-top: 8px; color: #dbe6ff88">
+              Together for <span id="days" class="counter"></span> days
+            </div>
+          </div>
+          <div class="controls">
+            <button class="btn" id="playSong">Play Song 🎵</button>
+            <button class="btn ghost" id="openGallery">Photos</button>
+            <button class="btn" id="openProposal">Open The Future ✨</button>
+          </div>
+        </header>
+
+        <section class="gallery" id="gallery">
+          <div class="photo" data-src="images/photo1.svg">
+            <img src="images/photo1.svg" alt="Photo 1" />
+          </div>
+          <div class="photo" data-src="images/photo2.svg">
+            <img src="images/photo2.svg" alt="Photo 2" />
+          </div>
+          <div class="photo" data-src="images/photo3.svg">
+            <img src="images/photo3.svg" alt="Photo 3" />
+          </div>
+        </section>
+
+        <div class="propose">
+          <div class="proposal-area">
+            <div class="heart">❤</div>
+            <div>
+              <div style="font-weight: 700">A little surprise</div>
+              <div style="opacity: 0.85">Click to see something special</div>
+            </div>
+          </div>
+          <div>
+            <button class="btn" id="smallPropose">Will you marry me?</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal" id="modal">
+      <div class="inner" role="dialog" aria-modal="true">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+          "
+        >
+          <strong id="modalTitle">Gallery</strong>
+          <button class="btn ghost" id="closeModal">Close</button>
+        </div>
+        <div id="modalContent" style="margin-top: 12px"></div>
+      </div>
+    </div>
+
+    <!-- Future preview modal -->
+    <div class="modal" id="futureModal">
+      <div class="inner" role="dialog" aria-modal="true">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+          "
+        >
+          <strong>Open The Future</strong>
+          <button class="btn ghost" id="closeFuture">Close</button>
+        </div>
+        <div
+          id="futureContent"
+          style="
+            margin-top: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+          "
+        >
+          <div style="font-weight: 700; font-size: 1.2rem">
+            A playful glimpse into our future ✨
+          </div>
+          <div
+            id="futureLine"
+            style="
+              width: 100%;
+              height: 6px;
+              border-radius: 6px;
+              background: linear-gradient(90deg, #ff9ab0, #ffd166);
+              overflow: hidden;
+              position: relative;
+            "
+          >
+            <div
+              id="futurePulse"
+              style="
+                position: absolute;
+                left: -30%;
+                top: 0;
+                height: 100%;
+                width: 30%;
+                background: rgba(255, 255, 255, 0.12);
+                transform: skewX(-20deg);
+              "
+            ></div>
+          </div>
+          <div
+            id="futureText"
+            style="opacity: 0.95; text-align: center; max-width: 720px"
+          >
+            Adventures, cozy mornings, silly dances, and a thousand little 'I
+            love you's'.
+          </div>
+          <button class="btn" id="surpriseFuture">Reveal a surprise</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="proposal-screen" id="proposalScreen">
+      <div class="proposal-box">
+        <h2>Will You Marry Me? 💍</h2>
+        <p style="opacity: 0.9">
+          I promise to be your brightest star, forever and always.
+        </p>
+        <div class="proposal-actions">
+          <button class="no-btn" id="noBtn">NO 😅</button>
+          <button class="yes-btn" id="yesBtn">YES ❤️</button>
+        </div>
+      </div>
+    </div>
+
+    <canvas id="confetti"></canvas>
+
+    <audio id="music" loop>
+      <source
+        src="https://www.bensound.com/bensound-music/bensound-romantic.mp3"
+        type="audio/mp3"
+      />
+    </audio>
+
+    <script>
+      // Typing effect
+      const message =
+        "In this infinite universe, I found my forever in you. You are my brightest star. 🌟";
+      let ti = 0;
+      function type() {
+        if (ti < message.length) {
+          document.getElementById("typing").textContent += message.charAt(ti);
+          ti++;
+          setTimeout(type, 36);
+        }
+      }
+      type();
+
+      // Days counter
+      const anniversary = new Date("2018-02-14");
+      function updateDays() {
+        const today = new Date();
+        const diff = Math.floor((today - anniversary) / (1000 * 60 * 60 * 24));
+        document.getElementById("days").innerText = diff;
+      }
+      updateDays();
+
+      // Controls
+      const music = document.getElementById("music");
+      document.getElementById("playSong").addEventListener("click", () => {
+        music.play();
+      });
+
+      // Gallery modal
+      const modal = document.getElementById("modal");
+      const modalContent = document.getElementById("modalContent");
+      document
+        .getElementById("openGallery")
+        .addEventListener("click", openGallery);
+      document
+        .getElementById("closeModal")
+        .addEventListener("click", () => modal.classList.remove("open"));
+      document
+        .querySelectorAll(".photo")
+        .forEach((p) =>
+          p.addEventListener("click", () => openImage(p.dataset.src)),
+        );
+
+      function openGallery() {
+        modalContent.innerHTML = "";
+        document.querySelectorAll(".photo img").forEach((img) => {
+          const el = document.createElement("img");
+          el.src = img.src;
+          el.alt = img.alt || "";
+          modalContent.appendChild(el);
+        });
+        modal.classList.add("open");
+      }
+
+      function openImage(src) {
+        modalContent.innerHTML = `<img src="${src}" style="width:100%;border-radius:12px">`;
+        modal.classList.add("open");
+      }
+
+      // Proposal interactions
+      const proposalScreen = document.getElementById("proposalScreen");
+      // Open the playful "future" preview when clicking Open The Future
+      const futureModal = document.getElementById("futureModal");
+      const futurePulse = document.getElementById("futurePulse");
+      const futureText = document.getElementById("futureText");
+      const surpriseBtn = document.getElementById("surpriseFuture");
+      const closeFuture = document.getElementById("closeFuture");
+
+      document.getElementById("openProposal").addEventListener("click", () => {
+        futureModal.classList.add("open");
+        // start pulse animation
+        futurePulse.classList.add("pulse");
+      });
+
+      // original proposal button remains the marriage proposal
+      document
+        .getElementById("smallPropose")
+        .addEventListener("click", () => proposalScreen.classList.add("show"));
+
+      // close future modal
+      closeFuture.addEventListener("click", () => {
+        futureModal.classList.remove("open");
+        futurePulse.classList.remove("pulse");
+      });
+
+      // surprise reveal - show playful message and a quick confetti
+      surpriseBtn.addEventListener("click", () => {
+        const messages = [
+          "A cozy home full of laughter and midnight pancakes.",
+          "Travel, dance, and a thousand tiny adventures together.",
+          "Endless coffee dates and silly inside jokes.",
+          "Growing old with the same smile every morning.",
+        ];
+        futureText.textContent =
+          messages[Math.floor(Math.random() * messages.length)];
+        // short pulse burst then confetti
+        futurePulse.classList.remove("pulse");
+        setTimeout(() => {
+          celebrate();
+        }, 250);
+      });
+
+      // Evasive NO button
+      const noBtn = document.getElementById("noBtn");
+      noBtn.addEventListener("mouseenter", () => {
+        const x = Math.random() * 60 + 20; // vw
+        const y = Math.random() * 60 + 20; // vh
+        noBtn.style.transform = `translate(${x - 50}vw, ${y - 50}vh)`;
+      });
+
+      document.getElementById("yesBtn").addEventListener("click", () => {
+        proposalScreen.classList.remove("show");
+        celebrate();
+        showFinal();
+      });
+
+      function showFinal() {
+        // show a full-screen message
+        const wrap = document.createElement("div");
+        wrap.style.position = "fixed";
+        wrap.style.inset = 0;
+        wrap.style.background = "linear-gradient(180deg,rgba(0,0,0,0.6),#000)";
+        wrap.style.display = "flex";
+        wrap.style.alignItems = "center";
+        wrap.style.justifyContent = "center";
+        wrap.style.zIndex = 90;
+        wrap.innerHTML = `<div style="text-align:center;color:white"><h1 style="font-size:clamp(1.8rem,4vw,3.6rem);margin-bottom:12px">Forever Starts Now ❤️</h1><p style="opacity:.9">I love you — let's build our universe together.</p></div>`;
+        document.body.appendChild(wrap);
+      }
+
+      // Simple confetti
+      const c = document.getElementById("confetti");
+      const ctx = c.getContext("2d");
+      let W,
+        H,
+        pieces = [];
+      function resize() {
+        W = c.width = innerWidth;
+        H = c.height = innerHeight;
+      }
+      window.addEventListener("resize", resize);
+      resize();
+
+      function random(min, max) {
+        return Math.random() * (max - min) + min;
+      }
+      function createConfetti() {
+        pieces = [];
+        const colors = ["#ff6b9a", "#ffd166", "#9ad3bc", "#8ec5ff", "#c397ff"];
+        for (let i = 0; i < 120; i++) {
+          pieces.push({
+            x: random(0, W),
+            y: random(-H, 0),
+            size: random(6, 12),
+            dx: random(-1, 1),
+            dy: random(2, 6),
+            color: colors[Math.floor(random(0, colors.length))],
+            rot: random(0, 360),
+          });
+        }
+      }
+      function drawConfetti() {
+        ctx.clearRect(0, 0, W, H);
+        for (const p of pieces) {
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+          ctx.restore();
+          p.x += p.dx;
+          p.y += p.dy;
+          p.rot += 0.8;
+          if (p.y > H + 50) {
+            p.y = -20;
+            p.x = random(0, W);
+          }
+        }
+      }
+      let confettiAnim;
+      function animate() {
+        drawConfetti();
+        confettiAnim = requestAnimationFrame(animate);
+      }
+
+      function celebrate() {
+        createConfetti();
+        animate();
+        setTimeout(() => {
+          cancelAnimationFrame(confettiAnim);
+          ctx.clearRect(0, 0, W, H);
+        }, 7000);
+      }
+
+      // Hint: allow images override by placing photos in the images/ folder
+
+      // Accessibility: Escape closes modal, future modal, and proposal
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          modal.classList.remove("open");
+          proposalScreen.classList.remove("show");
+          futureModal.classList.remove("open");
+          futurePulse.classList.remove("pulse");
+        }
+      });
+    </script>
+  </body>
+</html>
